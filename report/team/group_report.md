@@ -1,23 +1,23 @@
-# Báo cáo gửi đội mô hình — Nhóm <tên>
+# Báo cáo gửi đội mô hình — Nhóm XeBayTestna (`XEBAYTESTNA`)
 
 Một trang. Chỉ ghi số tổng hợp; không dán ảnh, nhãn hay số liệu từng hộp của dữ liệu VinFast.
 
 ## Kết luận ngắn (2 câu)
 
-…
+Chúng tôi **bác bỏ kết luận quy toàn bộ suy giảm v2 cho nhãn dữ liệu**: tái lập khớp 100% số công bố (`83,4% → 79,8%`, IDSW `49 → 94`), nhưng cắt lát cho thấy **85,7%** lượng tụt recall (`210/245` hộp) dồn vào **Class 5** (`−40,2` điểm), **99,2%** (`243/245`) rơi vào vật đủ điểm LiDAR (`≥ 8` điểm) và **93,3%** lượng IDSW tăng thêm (`42/45`) xảy ra ngoài khoảng đứt. Đề nghị **Rework** mô hình v2 (khắc phục detector Class 5 và tracker) trước khi phát hành, đồng thời đội nhãn xử lý 30 lỗi nhãn trong `fixes.csv` và kiểm tra lệch `±1` frame tại `sequence_03`.
 
 ## Suy giảm recall và phân loại nguyên nhân
 
-Recall gộp v1 = … (TP / số hộp nhãn), v2 = … (TP / số hộp nhãn). Chênh lệch = … điểm phần trăm.
+Recall gộp v1 = **83,4% (5683/6816)**, v2 = **79,8% (5438/6816)**. Chênh lệch = **−3,6 điểm phần trăm** (`245` hộp `v1 khớp → v2 miss`, `0` hộp `v1 miss → v2 khớp`, `1133` hộp cả hai bản cùng bỏ sót). Precision: v1 **96,8% (5683/5869)** → v2 **95,9% (5438/5673)**.
 
-| Nguyên nhân | Số episode trong mẫu v2 | Số đã phân loại dùng làm mẫu số |
-| --- | --- | --- |
-| MDL | | |
-| LBL | | |
-| SNS | | |
-| PRC | | |
+| Nguyên nhân | Số episode trong mẫu v2 | Số đã phân loại dùng làm mẫu số | Tỉ lệ trong mẫu |
+| --- | ---: | ---: | ---: |
+| **MDL** | 28 | 40 | 70,0% |
+| **LBL** | 7 | 40 | 17,5% |
+| **SNS** | 2 | 40 | 5,0% |
+| **PRC** | 3 | 40 | 7,5% |
 
-Nếu ước lượng phần chênh lệch recall theo nguyên nhân, ghi cách so cùng hộp và frame giữa hai bản, cách xử lý mẫu ưu tiên loại lỗi và giả định còn lại. Ghi “chưa đủ chứng cứ để quy phần chênh lệch” khi dữ liệu chỉ hỗ trợ mô tả mẫu v2.
+**Giới hạn khi quy phần suy giảm recall cho từng nguyên nhân:** Chưa đủ chứng cứ để chia trực tiếp mức giảm `−3,6` điểm phần trăm theo tỉ lệ `70/17,5/5/7,5%`, vì mẫu 40 episode (`XEBAYTESTNA`) lấy trên tổng `1009` episode của v2 theo tầng ưu tiên (tối đa 24 episode loại `id/cls/yaw/size`), không phải mẫu ngẫu nhiên theo hộp nhãn hay tập hiệu `v1 − v2`. Để đánh giá riêng phần tụt `v1 → v2`, nhóm so trực tiếp trên cùng `6816` hộp nhãn giữa hai bản: `210/245` hộp (`85,7%`) thuộc Class 5, `243/245` hộp (`99,2%`) có `≥ 8` điểm LiDAR, và trong lát sạch nhất (`< 30 m`, `≥ 8` điểm, ngoài khoảng đứt) recall vẫn giảm **−6,8 điểm** (`2065/2137 → 1919/2137`). Trong khi đó, `815/1133 (71,9%)` số hộp cả v1 và v2 cùng bỏ sót nằm ở nhóm `< 8` điểm LiDAR (lỗi nền `SNS/LBL`, không phải suy giảm của v2).
 
 ## Căn cứ sửa nhãn
 
@@ -67,21 +67,27 @@ Chất lượng nhãn do coach trả (trước / sau / phần khôi phục): ch�
 
 | # | Nguyên nhân gốc | Bằng chứng (số) | Khuyến nghị | Ưu tiên |
 | --- | --- | --- | --- | --- |
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
+| 1 | **MDL** (Detector Class 5 & Tracker v2) | Class 5 tụt **−40,2 điểm** (`441/522 → 231/522`, chiếm `210/245 = 85,7%` tổng mức tụt recall); `243/245 (99,2%)` hộp tụt có `≥ 8` điểm LiDAR; IDSW tăng `49 → 94` (`42 → 84` ngoài khoảng đứt; `--consecutive-idsw`: `27 → 51`); `28/40 (70,0%)` episode mẫu là `MDL`. | Kiểm tra lại pipeline huấn luyện/ngưỡng điểm Class 5 và bộ liên kết dữ liệu (data association) của tracker v2 trước khi phát hành. | **P0 (Cao nhất)** |
+| 2 | **LBL** (Nhãn ma, trôi kích thước, sai class, đứt ID, thiếu nhãn) | `7/40 (17,5%)` episode mẫu là `LBL`; công cụ `label_health.py` phát hiện `75` đoạn nhãn ma 0 điểm ở `< 40 m`, `60` track trôi `l·w > 25%`, `133` cặp ID đứt và `12` track đổi class; nhóm đã sửa 30 thao tác sạch nhất trong `fixes.csv`. | Đội nhãn áp dụng `fixes.csv`, bổ sung hộp thiếu (như `seq05` f7–11), tích hợp kiểm tra tự động `label_health.py` trước khi đóng job CVAT. | **P1 (Cao)** |
+| 3 | **PRC** (Đồng bộ frame & xử lý khoảng đứt `sequence_03`) | `3/40 (7,5%)` episode mẫu là `PRC`; riêng `sequence_03` có **9 frame** lệch `±1` frame rõ rệt (4 sequence khác: `0`), Precision thấp nhất ở cả 2 bản (`86,4%` v1 / `85,1%` v2), và cụm miss đồng loạt `83%–96%` ở f22–26 ngay sau khoảng đứt 21 trên cả v1 & v2. | Kỹ sư dữ liệu rà soát đồng bộ timestamp/index frame và chặn nội suy qua khoảng đứt `ego.json = null` tại `sequence_03`; tạm không dùng `seq03` làm mốc chấm release đến khi sửa xong. | **P1 (Cao)** |
+| 4 | **SNS** (Thưa điểm LiDAR & tầm xa) | Lát `< 8` điểm LiDAR có recall cực thấp ở **cả hai bản**: v1 `8,2% (73/888)` vs v2 `8,0% (71/888)` (`815/1133 = 71,9%` tổng số hộp cùng miss); tầm `≥ 50 m` chỉ đạt `74,5% → 74,4%`; `2/40 (5,0%)` episode mẫu là `SNS`. | Tách vùng `< 8` điểm LiDAR ra lát đánh giá riêng khi benchmark mô hình LiDAR-only; kết hợp ảnh camera 2D đồng bộ để phân tách dứt khoát `SNS` (bị che) với `LBL` (nhãn ảo). | **P2 (Trung bình)** |
 
 ## Recall có trọng số theo class
 
-Ghi trọng số dương của từng class nhãn và lý do chọn. Dùng cùng bộ trọng số cho v1 và v2.
+Chọn trọng số dương theo mức độ rủi ro an toàn và kích thước vật thể (theo hướng dẫn cuboid Day 24 & mục 5 T6): **trọng số `2`** cho **Class 4 và Class 5** (đối tượng nhỏ / dễ bị tổn thương — VRU, bỏ sót gây rủi ro cao hơn) và **trọng số `1`** cho **Class 1, Class 2, Class 3**. Dùng cùng bộ trọng số và giao thức khớp (`BEV IoU ≥ 0,3`, không xét class) cho v1 và v2.
 
-| Phiên bản | Tổng trọng số hộp nhãn đã khớp | Tổng trọng số mọi hộp nhãn | Recall có trọng số |
-| --- | --- | --- | --- |
-| v1 | | | |
-| v2 | | | |
+- Tổng trọng số mẫu số: `4597×1 + 222×1 + 155×1 + 1320×2 + 522×2 = 8658`.
+- Tử số v1: `3808×1 + 202×1 + 125×1 + 1107×2 + 441×2 = 7231`.
+- Tử số v2: `3787×1 + 202×1 + 125×1 + 1093×2 + 231×2 = 6762`.
 
-So với recall thường, mức chênh lệch v1 → v2 thay đổi thế nào? Báo IDSW riêng theo số lần đổi ID.
+| Phiên bản | Tổng trọng số hộp nhãn đã khớp | Tổng trọng số mọi hộp nhãn | Recall có trọng số | Recall thường (đối chiếu) | IDSW (báo riêng) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **v1** | 7231 | 8658 | **83,5%** (83,52%) | 83,4% (5683/6816) | **49** (42 ngoài gap) |
+| **v2** | 6762 | 8658 | **78,1%** (78,10%) | 79,8% (5438/6816) | **94** (84 ngoài gap) |
+| **Chênh lệch (v2 − v1)** | −469 | 0 | **−5,4 điểm** (−5,42đ) | −3,6 điểm | **+45 lần (+91,8%)** |
 
-## Quyết định: Release / Hold / Rework — điều kiện: …
+**So sánh với recall thường:** Khi gán trọng số an toàn cho Class 4–5, mức suy giảm của v2 nới rộng từ **−3,6 điểm** lên **−5,4 điểm** (nặng gấp **1,5 lần**), làm lộ rõ hơn tác hại nghiêm trọng của việc bỏ sót Class 5 (`−40,2` điểm). Báo riêng **IDSW**: tăng gần gấp đôi từ **49 → 94** (`+45` lần), trong đó **93,3% (`42/45`)** nằm ngoài khoảng đứt dữ liệu.
 
-Chi tiết trong `ket-qua/decision.md`.
+## Quyết định: **Rework** (Mô hình v2) — điều kiện: phục hồi Class 5 recall `≥ 84%`, weighted recall `≥ 83,5%` và IDSW `≤ 50`
+
+Chi tiết từng đối tượng (mô hình v2, bộ nhãn, quy trình `sequence_03`, vùng `< 8` điểm LiDAR) trong [ket-qua/decision.md](../../ket-qua/decision.md).
