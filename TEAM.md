@@ -5,7 +5,11 @@
 
 | Họ và tên | MSSV | Vai trò | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Trịnh Vinh Khánh | 2A202603220 | P1 · Trưởng đánh giá | Dẫn T2–T3 (10–45′): chạy `evalkit`, giữ `metrics_repro.md` và `slices.md`; mọi số có tử số và mẫu số; T4 chia 8 episode + phản biện chéo ≥5 episode |
+| Nguyễn Thiên Phúc | 2A202603339 | P2 · Trưởng phân loại | Dẫn T4 (45–90′): giữ `triage.json`; mỗi nguyên nhân gốc có bằng chứng bằng số; T4 chia 8 episode + phản biện chéo ≥5 episode |
+| Hoàng Hải Đăng | 2A202603189 | P3 · Trưởng sửa nhãn | Dẫn T5 (90–110′): giữ `fixes.csv`; mỗi thao tác sửa có bằng chứng LiDAR ghi kèm; T4 chia 8 episode + phản biện chéo ≥5 episode |
+| Nguyễn Khánh Trình | 2A202603026 | P4 · Trưởng báo cáo | Dẫn T6 (110–135′): giữ `report/team/group_report.md`, `decision.md`, `present.pdf`; T4 chia 8 episode + phản biện chéo ≥5 episode |
+| Trần Ngọc Quân | 2A202603250 | P5 · Điều phối | Cả buổi: giữ giờ, kiểm mốc nộp và tag, giữ quy tắc bảo mật dữ liệu; T4 chia 8 episode + phản biện chéo ≥5 episode |
 
 | Mã | Vai trò | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
