@@ -35,3 +35,6 @@ __pycache__/
 !/docs/images/cvat/sau-loai-loi-pandaset.png
 !/docs/images/cvat/giao-dien-error-triage-that.png
 !/docs/images/cvat/hinh-dang-nguyen-nhan-that.png
+
+# kết quả cục bộ có số liệu từng track (không commit)
+local/
