@@ -1,0 +1,202 @@
+[
+  {
+    "ep": "02-id-L1126-3",
+    "root_cause": "MDL",
+    "evidence": "Đổi pred ID trên track nhãn liên tục tại f3–f3 (2 pred ID, nhảy nhãn 0.4 m), class 1, trung vị 37 điểm (min 37) ở 29.1 m, vượt gap: không, v1 cùng đổi ID: không -> tracker v2 bất ổn (MDL)."
+  },
+  {
+    "ep": "04-size-L1172-4",
+    "root_cause": "MDL",
+    "evidence": "Lệch kích thước 3/3 frame (f4–f6), class 3: nhãn lwh=[11.39, 2.95, 3.28] vs pred lwh=[7.23, 2.95, 3.12], cụm điểm BEV ~7.81×1.87 m; track nhãn ổn định (max/min=1.22), độ lệch chuẩn class (nhãn=0.2 vs pred=1.0), v1 khớp kích thước nhãn: có -> mô hình ước lượng sai kích thước (MDL)."
+  },
+  {
+    "ep": "04-id-L1226-16",
+    "root_cause": "MDL",
+    "evidence": "Đổi pred ID trên track nhãn liên tục tại f16–f16 (2 pred ID, nhảy nhãn 1.0 m), class 1, trung vị 66 điểm (min 66) ở 42.6 m, vượt gap: không, v1 cùng đổi ID: không -> tracker v2 bất ổn (MDL)."
+  },
+  {
+    "ep": "02-size-L1133-3",
+    "root_cause": "MDL",
+    "evidence": "Lệch kích thước 10/10 frame (f3–f12), class 3: nhãn lwh=[10.75, 2.86, 3.25] vs pred lwh=[6.72, 2.86, 3.23], cụm điểm BEV ~7.64×1.51 m; track nhãn ổn định (max/min=1.16), độ lệch chuẩn class (nhãn=0.3 vs pred=0.9), v1 khớp kích thước nhãn: có -> mô hình ước lượng sai kích thước (MDL)."
+  },
+  {
+    "ep": "01-cls-L1196-10",
+    "root_cause": "LBL",
+    "evidence": "Lệch class 5/5 frame (f10–f14): nhãn cls=2 vs pred cls=1, kích thước lwh=[4.38, 1.69, 1.58] gần chuẩn class 1 (độ lệch 0.3) hơn class 2 (0.6), số class trên track nhãn=1, v1 cũng lệch class: có -> nhãn sai class (LBL)."
+  },
+  {
+    "ep": "02-id-L1313-46",
+    "root_cause": "MDL",
+    "evidence": "Đổi pred ID trên track nhãn liên tục tại f46–f46 (2 pred ID, nhảy nhãn 1.5 m), class 5, trung vị 21 điểm (min 21) ở 40.5 m, vượt gap: không, v1 cùng đổi ID: không -> tracker v2 bất ổn (MDL)."
+  },
+  {
+    "ep": "03-size-L1370-49",
+    "root_cause": "LBL",
+    "evidence": "Lệch kích thước 10/11 frame (f49–f59), class 3: nhãn lwh=[11.91, 3.08, 3.16] vs pred lwh=[7.54, 3.05, 3.12], cụm điểm BEV ~5.39×3.63 m; biến thiên max/min trên chính track nhãn=1.28, độ lệch chuẩn class (nhãn=0.4 vs pred=1.1), v1 đồng thuận v2: không -> lỗi kích thước nhãn (LBL)."
+  },
+  {
+    "ep": "01-id-L1379-50",
+    "root_cause": "SNS",
+    "evidence": "Đổi pred ID tại f50–f50, class 1, số điểm LiDAR xuống rất thấp (min 6, trung vị 6) ở 37.5 m, cả v1 và v2 cùng mất liên tục ID -> thưa điểm/che khuất cảm biến (SNS)."
+  },
+  {
+    "ep": "01-id-L1339-43",
+    "root_cause": "MDL",
+    "evidence": "Đổi pred ID trên track nhãn liên tục tại f43–f44 (2 pred ID, nhảy nhãn 0.6 m), class 2, trung vị 139 điểm (min 125) ở 35.9 m, vượt gap: không, v1 cùng đổi ID: có -> tracker v2 bất ổn (MDL)."
+  },
+  {
+    "ep": "04-id-L1337-32",
+    "root_cause": "MDL",
+    "evidence": "Đổi pred ID trên track nhãn liên tục tại f32–f32 (2 pred ID, nhảy nhãn 12.9 m), class 1, trung vị 28 điểm (min 28) ở 46.1 m, vượt gap: không, v1 cùng đổi ID: không -> tracker v2 bất ổn (MDL)."
+  },
+  {
+    "ep": "05-cls-L1471-39",
+    "root_cause": "LBL",
+    "evidence": "Lệch class 1/15 frame (f39–f39): nhãn cls=1 vs pred cls=2, kích thước lwh=[4.59, 2.16, 2.33] gần chuẩn class 2 (độ lệch 0.2) hơn class 1 (2.6), số class trên track nhãn=2, v1 cũng lệch class: có -> nhãn sai class (LBL)."
+  },
+  {
+    "ep": "05-size-L1364-26",
+    "root_cause": "MDL",
+    "evidence": "Lệch kích thước 2/2 frame (f26–f27), class 3: nhãn lwh=[9.88, 2.83, 3.4] vs pred lwh=[6.24, 2.81, 3.5]; track nhãn ổn định (max/min=1.16), độ lệch chuẩn class (nhãn=0.7 vs pred=1.4), v1 khớp kích thước nhãn: có -> mô hình ước lượng sai kích thước (MDL)."
+  },
+  {
+    "ep": "01-id-L1371-49",
+    "root_cause": "MDL",
+    "evidence": "Đổi pred ID trên track nhãn liên tục tại f49–f49 (2 pred ID, nhảy nhãn 6.5 m), class 4, trung vị 16 điểm (min 16) ở 29.8 m, vượt gap: không, v1 cùng đổi ID: không -> tracker v2 bất ổn (MDL)."
+  },
+  {
+    "ep": "05-size-L1493-39",
+    "root_cause": "LBL",
+    "evidence": "Lệch kích thước 3/7 frame (f39–f41), class 3: nhãn lwh=[12.46, 2.94, 3.19] vs pred lwh=[7.7, 2.93, 3.23], cụm điểm BEV ~5.85×2.40 m; biến thiên max/min trên chính track nhãn=1.28, độ lệch chuẩn class (nhãn=0.2 vs pred=0.7), v1 đồng thuận v2: không -> lỗi kích thước nhãn (LBL)."
+  },
+  {
+    "ep": "01-id-L1324-38",
+    "root_cause": "MDL",
+    "evidence": "Đổi pred ID trên track nhãn liên tục tại f38–f38 (2 pred ID, nhảy nhãn 7.6 m), class 4, trung vị 21 điểm (min 21) ở 33.2 m, vượt gap: không, v1 cùng đổi ID: có -> tracker v2 bất ổn (MDL)."
+  },
+  {
+    "ep": "03-id-L1261-49",
+    "root_cause": "SNS",
+    "evidence": "Đổi pred ID tại f49–f49, class 1, số điểm LiDAR xuống rất thấp (min 0, trung vị 0) ở 14.8 m, cả v1 và v2 cùng mất liên tục ID -> thưa điểm/che khuất cảm biến (SNS)."
+  },
+  {
+    "ep": "05-size-L1415-29",
+    "root_cause": "MDL",
+    "evidence": "Lệch kích thước 1/1 frame (f29–f29), class 3: nhãn lwh=[10.03, 2.57, 3.18] vs pred lwh=[6.39, 2.43, 2.98]; track nhãn ổn định (max/min=1.00), độ lệch chuẩn class (nhãn=0.9 vs pred=1.9), v1 khớp kích thước nhãn: có -> mô hình ước lượng sai kích thước (MDL)."
+  },
+  {
+    "ep": "01-cls-L1355-40",
+    "root_cause": "MDL",
+    "evidence": "Lệch class 19/20 frame (f40–f59): nhãn cls=1 vs pred cls=2, kích thước lwh=[4.53, 1.76, 1.61] (độ lệch tới class 1=0.3 vs class 2=0.6), track nhãn nhất quán (1 class), trung vị 25 điểm, v1 cùng lệch: không -> mô hình nhầm class (MDL)."
+  },
+  {
+    "ep": "01-id-P20221-38",
+    "root_cause": "MDL",
+    "evidence": "Track dự đoán nhảy qua lại giữa 2 track nhãn tồn tại đồng thời (chồng 12 frame, tâm cách nhau 5.0 m) tại f38–f38, class 4, trung vị 21 điểm -> tracker gộp/nhảy nhầm sang vật lân cận (MDL)."
+  },
+  {
+    "ep": "03-size-L1272-21",
+    "root_cause": "PRC",
+    "evidence": "Lệch kích thước/vị trí ngay tại khoảng đứt dữ liệu frame 21 (ego.json = null): sang frame 22 hộp nhãn nhảy tới 41 m trong 1 s (y từ 21,6 → 62,5 m) và rơi về 0 điểm LiDAR ở 65,7 m do ghép sai qua khoảng đứt -> nguyên nhân gốc quy trình xử lý khoảng đứt (PRC; đồng thời xóa hộp hỏng phát sinh tại dòng 4 fixes.csv)."
+  },
+  {
+    "ep": "05-id-P20265-27",
+    "root_cause": "MDL",
+    "evidence": "Track dự đoán nhảy qua lại giữa 2 track nhãn tồn tại đồng thời (chồng 3 frame, tâm cách nhau 3.4 m) tại f27–f27, class 2, trung vị 582 điểm -> tracker gộp/nhảy nhầm sang vật lân cận (MDL)."
+  },
+  {
+    "ep": "05-id-L1423-33",
+    "root_cause": "MDL",
+    "evidence": "Đổi pred ID trên track nhãn liên tục tại f33–f33 (2 pred ID, nhảy nhãn 13.4 m), class 1, trung vị 38 điểm (min 38) ở 53.9 m, vượt gap: không, v1 cùng đổi ID: có -> tracker v2 bất ổn (MDL)."
+  },
+  {
+    "ep": "01-yaw-L1416-50",
+    "root_cause": "MDL",
+    "evidence": "Lệch hướng >90° trong 4/6 frame (f50–f53), class 4, hướng di chuyển (1.3 m/s) khớp nhãn (lệch 6°) nhưng ngược pred (lệch 174°), track nhãn ổn định (nhảy 6.9°) -> mô hình lật hướng (MDL)."
+  },
+  {
+    "ep": "05-id-L1186-16",
+    "root_cause": "MDL",
+    "evidence": "Đổi pred ID trên track nhãn liên tục tại f16–f16 (2 pred ID, nhảy nhãn 12.5 m), class 1, trung vị 100 điểm (min 100) ở 33.9 m, vượt gap: không, v1 cùng đổi ID: không -> tracker v2 bất ổn (MDL)."
+  },
+  {
+    "ep": "04-fp-P20285-39",
+    "root_cause": "MDL",
+    "evidence": "FP 3 frame (f39–f41), class 5, score TB 0.42, trung vị 0 điểm (min 0) ở 9.9 m, v1 đồng thuận 0/3 frame -> báo giả của mô hình v2 (MDL)."
+  },
+  {
+    "ep": "05-fp-P20034-7",
+    "root_cause": "LBL",
+    "evidence": "FP dài 4 frame (f7–f11), class 1, score TB 0.92, cụm điểm LiDAR dày và ổn định (trung vị 2952, min 1643) ở 7.0 m; cả v1 và v2 cùng phát hiện trùng vị trí (4/4 frame) nhưng không có nhãn -> thiếu nhãn vật thật (LBL)."
+  },
+  {
+    "ep": "01-miss-L1281-26",
+    "root_cause": "MDL",
+    "evidence": "Miss 3 frame (f26–f29), class 5, đủ điểm LiDAR (trung vị 40, min 26), khoảng cách 19.1 m; v1 khớp 4/4 frame trong khi v2 bỏ sót hoàn toàn (gần gap: không) -> suy giảm detector v2 (MDL)."
+  },
+  {
+    "ep": "01-miss-L1389-46",
+    "root_cause": "LBL",
+    "evidence": "Miss 6 frame (f46–f51), 0 điểm LiDAR ở cả 6 frame dù khoảng cách gần chỉ 10,1–20,1 m; không có hộp nhãn nào chắn phía trước trong cung góc ±6°; vật thật mới xuất hiện từ frame 52 với 208 rồi 492 điểm và cả v1 lẫn v2 cùng bỏ sót đúng đoạn f46–f51 -> lỗi nhãn hộp rỗng ngoại suy sớm (LBL; khớp thao tác delete_label dòng 2 trong fixes.csv)."
+  },
+  {
+    "ep": "01-miss-L1369-42",
+    "root_cause": "MDL",
+    "evidence": "Miss 13 frame (f42–f54), class 5, đủ điểm LiDAR (trung vị 37, min 3), khoảng cách 13.7 m; v1 khớp 11/13 frame trong khi v2 bỏ sót hoàn toàn (gần gap: không) -> suy giảm detector v2 (MDL)."
+  },
+  {
+    "ep": "04-miss-L1183-11",
+    "root_cause": "MDL",
+    "evidence": "Miss 13 frame (f11–f24), class 1, trung vị 0 điểm (min 0), khoảng cách 17.9 m, v1 khớp 1/14, không lệch frame (khớp dịch ±1: 4/13) -> mô hình bỏ sót (MDL)."
+  },
+  {
+    "ep": "02-fp-P20261-1",
+    "root_cause": "MDL",
+    "evidence": "FP 3 frame (f1–f3), class 5, score TB 0.43, trung vị 0 điểm (min 0) ở 30.9 m, v1 đồng thuận 0/3 frame -> báo giả của mô hình v2 (MDL)."
+  },
+  {
+    "ep": "03-miss-L1169-17",
+    "root_cause": "MDL",
+    "evidence": "Miss 4 frame (f17–f20), class 5, đủ điểm LiDAR (trung vị 70, min 9), khoảng cách 22.6 m; v1 khớp 3/4 frame trong khi v2 bỏ sót hoàn toàn (gần gap: có) -> suy giảm detector v2 (MDL)."
+  },
+  {
+    "ep": "02-miss-L1189-9",
+    "root_cause": "MDL",
+    "evidence": "Miss 5 frame (f9–f13), class 5, đủ điểm LiDAR (trung vị 57, min 28), khoảng cách 23.0 m; v1 khớp 5/5 frame trong khi v2 bỏ sót hoàn toàn (gần gap: không) -> suy giảm detector v2 (MDL)."
+  },
+  {
+    "ep": "03-fp-P20125-22",
+    "root_cause": "PRC",
+    "evidence": "FP 5 frame (f22–f26), class 1, score 0.83, trung vị 279 điểm ở 17.1 m; hộp dự đoán khớp trực tiếp nhãn ở frame dịch ±1 (4/5 frame, v1 đồng thuận 5/5) -> lệch frame quy trình (PRC)."
+  },
+  {
+    "ep": "03-fp-P20131-27",
+    "root_cause": "PRC",
+    "evidence": "FP 3 frame (f27–f29), class 1, score 0.97, trung vị 118 điểm ở 31.1 m; hộp dự đoán khớp trực tiếp nhãn ở frame dịch ±1 (3/3 frame, v1 đồng thuận 3/3) -> lệch frame quy trình (PRC)."
+  },
+  {
+    "ep": "03-miss-L1194-18",
+    "root_cause": "MDL",
+    "evidence": "Miss 3 frame (f18–f20), class 5, đủ điểm LiDAR (trung vị 59, min 17), khoảng cách 17.3 m; v1 khớp 3/3 frame trong khi v2 bỏ sót hoàn toàn (gần gap: có) -> suy giảm detector v2 (MDL)."
+  },
+  {
+    "ep": "03-fp-P20000-0",
+    "root_cause": "LBL",
+    "evidence": "FP dài 5 frame (f0–f4), class 1, score TB 0.95, cụm điểm LiDAR dày và ổn định (trung vị 2159, min 2073) ở 3.6 m; cả v1 và v2 cùng phát hiện trùng vị trí (5/5 frame) nhưng không có nhãn -> thiếu nhãn vật thật (LBL)."
+  },
+  {
+    "ep": "03-miss-L1140-12",
+    "root_cause": "MDL",
+    "evidence": "Miss 4 frame (f12–f16), class 1, đủ điểm LiDAR (trung vị 76, min 7), khoảng cách 23.7 m; v1 khớp 4/5 frame trong khi v2 bỏ sót hoàn toàn (gần gap: không) -> suy giảm detector v2 (MDL)."
+  },
+  {
+    "ep": "04-miss-L1182-20",
+    "root_cause": "MDL",
+    "evidence": "Miss 4 frame (f20–f24), class 1, trung vị 0 điểm (min 0), khoảng cách 30.5 m, v1 khớp 1/5, không lệch frame (khớp dịch ±1: 0/4) -> mô hình bỏ sót (MDL)."
+  },
+  {
+    "ep": "01-miss-L1378-43",
+    "root_cause": "MDL",
+    "evidence": "Miss 6 frame (f43–f49), class 1, trung vị 0 điểm (min 0), khoảng cách 39.3 m, v1 khớp 1/7, không lệch frame (khớp dịch ±1: 0/6) -> mô hình bỏ sót (MDL)."
+  }
+]
